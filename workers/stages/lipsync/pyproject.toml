@@ -1,0 +1,50 @@
+[project]
+name = "fd-lipsync"
+version = "0.1.0"
+description = "face-detector の解析段階: 口の動きと読唇"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fd-common",
+    "numpy>=2.0,<3",
+    "scipy>=1.13",
+    "torch>=2.4",
+    "sentencepiece>=0.2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-cov>=6", "ruff>=0.8"]
+
+[tool.uv.sources]
+fd-common = { path = "../../common", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fd_lipsync"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+extend-exclude = ["vendor"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+# モデルを呼ぶだけの薄い層（model_*.py）は網羅率の対象外。判断や計算をここに書かない。
+[tool.coverage.run]
+omit = ["*/model_*.py", "*/vendor/*"]
+
+[tool.coverage.report]
+exclude_also = ['if __name__ == "__main__":']
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+markers = [
+    "heavy: 重いモデルを読み込む試験（wp-check の --heavy で、他と重ならないように実行）",
+    "sample: data/samples の実物の動画を使う試験（無ければスキップ）",
+]

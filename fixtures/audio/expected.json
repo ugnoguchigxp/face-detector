@@ -1,0 +1,10 @@
+{
+	"say-en.wav": {
+		"language": "en",
+		"text": "The quick brown fox jumps over the lazy dog near the river bank"
+	},
+	"say-ja.wav": {
+		"language": "ja",
+		"text": "今日は良い天気なので、公園まで散歩に行きます"
+	}
+}

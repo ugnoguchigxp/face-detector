@@ -1,0 +1,80 @@
+{
+ "schemaVersion": 1,
+ "stage": "faceparts",
+ "status": "ok",
+ "reason": null,
+ "message": null,
+ "startedAt": "2026-12-16T00:00:00.000Z",
+ "finishedAt": "2026-12-16T00:00:05.000Z",
+ "models": [],
+ "metrics": [
+  {
+   "key": "faceparts.face_shape",
+   "value": "oval",
+   "unit": "category",
+   "confidence": 0.7,
+   "window": null,
+   "method": "ratios",
+   "quality": {
+    "usableRatio": null,
+    "notes": []
+   },
+   "detail": {
+    "ratios": {
+     "widthToHeight": 0.868,
+     "jawToCheek": 0.775,
+     "foreheadToCheek": 0.819
+    }
+   }
+  },
+  {
+   "key": "faceparts.frames_used",
+   "value": 30.0,
+   "unit": "count",
+   "confidence": null,
+   "window": null,
+   "method": "frontal-neutral",
+   "quality": {
+    "usableRatio": null,
+    "notes": []
+   },
+   "detail": {
+    "yawRangeDeg": [
+     -30.0,
+     30.0
+    ]
+   }
+  }
+ ],
+ "segments": [],
+ "artifacts": [
+  {
+   "kind": "json",
+   "name": "faceparts.spec",
+   "path": "spec.json",
+   "mediaType": "application/json",
+   "description": "顔パーツの計測結果"
+  },
+  {
+   "kind": "text",
+   "name": "faceparts.brief",
+   "path": "modeling-brief.md",
+   "mediaType": "text/markdown",
+   "description": "モデリング用の説明書"
+  },
+  {
+   "kind": "image",
+   "name": "faceparts.overlay",
+   "path": "overlay.jpg",
+   "mediaType": "image/jpeg",
+   "description": "計測した線と点"
+  },
+  {
+   "kind": "image",
+   "name": "faceparts.reference_front",
+   "path": "reference-front.jpg",
+   "mediaType": "image/jpeg",
+   "description": "正面の参照画像"
+  }
+ ]
+}

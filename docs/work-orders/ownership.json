@@ -1,0 +1,176 @@
+{
+	"$comment": "書いてよい場所の正本。scripts/wp-check.ts と scripts/wp-audit.ts が読む。paths は glob。frozen は所有範囲の中でも変更禁止のファイル（F0 が確定した型）。",
+	"frozen": [
+		"api/modules/media/types.ts",
+		"api/modules/consent/types.ts",
+		"api/modules/analysis/types.ts",
+		"web/src/components/analysis/types.ts"
+	],
+	"packages": {
+		"A1": {
+			"wave": 1,
+			"kind": "ts",
+			"paths": [
+				"api/modules/media/**",
+				"api/routes/videos.route.test.ts"
+			]
+		},
+		"A2": {
+			"wave": 1,
+			"kind": "ts",
+			"paths": [
+				"api/modules/consent/**",
+				"api/routes/consents.route.test.ts"
+			]
+		},
+		"A3": {
+			"wave": 1,
+			"kind": "ts",
+			"paths": [
+				"api/modules/analysis/**",
+				"api/routes/analyses.route.test.ts",
+				"api/routes/internal-jobs.route.test.ts"
+			]
+		},
+		"R1": {
+			"wave": 1,
+			"kind": "ts",
+			"paths": [
+				"workers/runner/**"
+			]
+		},
+		"P1": {
+			"wave": 1,
+			"kind": "python",
+			"project": "workers/stages/prepare",
+			"paths": [
+				"workers/stages/prepare/**"
+			]
+		},
+		"P5": {
+			"wave": 1,
+			"kind": "python",
+			"project": "workers/stages/speech",
+			"paths": [
+				"workers/stages/speech/**"
+			]
+		},
+		"W2": {
+			"wave": 1,
+			"kind": "ts",
+			"paths": [
+				"web/src/components/analysis/**"
+			]
+		},
+		"U1": {
+			"wave": 1,
+			"kind": "ts",
+			"paths": [
+				"web/src/domains/videos/**",
+				"web/src/views/videos-view*"
+			]
+		},
+		"U2": {
+			"wave": 1,
+			"kind": "ts",
+			"paths": [
+				"web/src/domains/consent/**"
+			]
+		},
+		"U3": {
+			"wave": 1,
+			"kind": "ts",
+			"paths": [
+				"web/src/domains/analysis/**"
+			]
+		},
+		"P2": {
+			"wave": 2,
+			"kind": "python",
+			"project": "workers/stages/vitals",
+			"paths": [
+				"workers/stages/vitals/**"
+			]
+		},
+		"P3": {
+			"wave": 2,
+			"kind": "python",
+			"project": "workers/stages/appearance",
+			"paths": [
+				"workers/stages/appearance/**"
+			]
+		},
+		"P4": {
+			"wave": 2,
+			"kind": "python",
+			"project": "workers/stages/expression",
+			"paths": [
+				"workers/stages/expression/**"
+			]
+		},
+		"P6": {
+			"wave": 2,
+			"kind": "python",
+			"project": "workers/stages/voice",
+			"paths": [
+				"workers/stages/voice/**"
+			]
+		},
+		"P7": {
+			"wave": 2,
+			"kind": "python",
+			"project": "workers/stages/lipsync",
+			"paths": [
+				"workers/stages/lipsync/**"
+			]
+		},
+		"P8": {
+			"wave": 2,
+			"kind": "python",
+			"project": "workers/stages/report",
+			"paths": [
+				"workers/stages/report/**"
+			]
+		},
+		"P9": {
+			"wave": 2,
+			"kind": "python",
+			"project": "workers/stages/ethnicity",
+			"paths": [
+				"workers/stages/ethnicity/**"
+			]
+		},
+		"P10": {
+			"wave": 2,
+			"kind": "python",
+			"project": "workers/stages/faceparts",
+			"paths": [
+				"workers/stages/faceparts/**"
+			]
+		},
+		"U4": {
+			"wave": 2,
+			"kind": "ts",
+			"paths": [
+				"web/src/domains/results/**",
+				"web/src/views/results-view*"
+			]
+		},
+		"U5": {
+			"wave": 2,
+			"kind": "ts",
+			"paths": [
+				"web/src/domains/speech/**",
+				"web/src/views/speech-view*"
+			]
+		},
+		"U6": {
+			"wave": 2,
+			"kind": "ts",
+			"paths": [
+				"web/src/domains/faceparts/**",
+				"web/src/views/faceparts-view*"
+			]
+		}
+	}
+}

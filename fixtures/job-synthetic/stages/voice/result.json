@@ -1,0 +1,87 @@
+{
+ "schemaVersion": 1,
+ "stage": "voice",
+ "status": "ok",
+ "reason": null,
+ "message": null,
+ "startedAt": "2026-12-16T00:00:00.000Z",
+ "finishedAt": "2026-12-16T00:00:05.000Z",
+ "models": [],
+ "metrics": [
+  {
+   "key": "voice.pitch_mean",
+   "value": 180.0,
+   "unit": "hz",
+   "confidence": 0.7,
+   "window": {
+    "t0": 15.0,
+    "t1": 18.9305625
+   },
+   "method": "pyin",
+   "quality": {
+    "usableRatio": null,
+    "notes": []
+   },
+   "detail": {
+    "sdSemitones": 2.1
+   }
+  },
+  {
+   "key": "voice.pause_ratio",
+   "value": 0.15,
+   "unit": "ratio",
+   "confidence": 0.7,
+   "window": null,
+   "method": "vad",
+   "quality": {
+    "usableRatio": null,
+    "notes": []
+   },
+   "detail": {}
+  },
+  {
+   "key": "voice.emotion_dominant",
+   "value": "neutral",
+   "unit": "category",
+   "confidence": 0.5,
+   "window": null,
+   "method": "fixture",
+   "quality": {
+    "usableRatio": null,
+    "notes": []
+   },
+   "detail": {
+    "distribution": {
+     "neutral": 0.7,
+     "happy": 0.2,
+     "sad": 0.1
+    }
+   }
+  }
+ ],
+ "segments": [
+  {
+   "kind": "voice.emotion",
+   "t0": 15.0,
+   "t1": 18.9305625,
+   "label": "neutral",
+   "confidence": 0.5,
+   "data": {
+    "distribution": {
+     "neutral": 0.7,
+     "happy": 0.2,
+     "sad": 0.1
+    }
+   }
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "timeseries",
+   "name": "voice.pitch",
+   "path": "pitch.json",
+   "mediaType": "application/json",
+   "description": "声の高さと大きさ"
+  }
+ ]
+}

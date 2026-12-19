@@ -1,0 +1,1982 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"version": {
+			"type": "number",
+			"const": 1
+		},
+		"coordinateSystem": {
+			"type": "string",
+			"const": "origin=pupil_midpoint; +x=subject_left; +y=up; +z=forward; unit=mm"
+		},
+		"scale": {
+			"type": "object",
+			"properties": {
+				"method": {
+					"type": "string",
+					"const": "iris_diameter"
+				},
+				"irisDiameterMm": {
+					"type": "number",
+					"const": 11.7
+				},
+				"mmPerPixel": {
+					"type": "number"
+				},
+				"confidence": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 1
+				}
+			},
+			"required": [
+				"method",
+				"irisDiameterMm",
+				"mmPerPixel",
+				"confidence"
+			],
+			"additionalProperties": false
+		},
+		"frames": {
+			"type": "object",
+			"properties": {
+				"used": {
+					"type": "integer",
+					"minimum": -9007199254740991,
+					"maximum": 9007199254740991
+				},
+				"yawRangeDeg": {
+					"type": "array",
+					"prefixItems": [
+						{
+							"type": "number"
+						},
+						{
+							"type": "number"
+						}
+					],
+					"items": false,
+					"minItems": 2,
+					"maxItems": 2
+				},
+				"pitchRangeDeg": {
+					"type": "array",
+					"prefixItems": [
+						{
+							"type": "number"
+						},
+						{
+							"type": "number"
+						}
+					],
+					"items": false,
+					"minItems": 2,
+					"maxItems": 2
+				}
+			},
+			"required": [
+				"used",
+				"yawRangeDeg",
+				"pitchRangeDeg"
+			],
+			"additionalProperties": false
+		},
+		"keypoints": {
+			"type": "object",
+			"propertyNames": {
+				"type": "string",
+				"enum": [
+					"pupil_l",
+					"pupil_r",
+					"eye_inner_l",
+					"eye_inner_r",
+					"eye_outer_l",
+					"eye_outer_r",
+					"eye_top_l",
+					"eye_top_r",
+					"eye_bottom_l",
+					"eye_bottom_r",
+					"brow_inner_l",
+					"brow_inner_r",
+					"brow_peak_l",
+					"brow_peak_r",
+					"brow_outer_l",
+					"brow_outer_r",
+					"nasion",
+					"nose_tip",
+					"subnasale",
+					"alar_l",
+					"alar_r",
+					"mouth_corner_l",
+					"mouth_corner_r",
+					"lip_top",
+					"stomion",
+					"lip_bottom",
+					"chin_tip",
+					"jaw_angle_l",
+					"jaw_angle_r",
+					"cheek_l",
+					"cheek_r",
+					"forehead_top"
+				]
+			},
+			"additionalProperties": {
+				"type": "array",
+				"prefixItems": [
+					{
+						"type": "number"
+					},
+					{
+						"type": "number"
+					},
+					{
+						"type": "number"
+					}
+				],
+				"items": false,
+				"minItems": 3,
+				"maxItems": 3
+			},
+			"required": [
+				"pupil_l",
+				"pupil_r",
+				"eye_inner_l",
+				"eye_inner_r",
+				"eye_outer_l",
+				"eye_outer_r",
+				"eye_top_l",
+				"eye_top_r",
+				"eye_bottom_l",
+				"eye_bottom_r",
+				"brow_inner_l",
+				"brow_inner_r",
+				"brow_peak_l",
+				"brow_peak_r",
+				"brow_outer_l",
+				"brow_outer_r",
+				"nasion",
+				"nose_tip",
+				"subnasale",
+				"alar_l",
+				"alar_r",
+				"mouth_corner_l",
+				"mouth_corner_r",
+				"lip_top",
+				"stomion",
+				"lip_bottom",
+				"chin_tip",
+				"jaw_angle_l",
+				"jaw_angle_r",
+				"cheek_l",
+				"cheek_r",
+				"forehead_top"
+			]
+		},
+		"face": {
+			"type": "object",
+			"properties": {
+				"height": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				},
+				"width": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				},
+				"jawWidth": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				},
+				"chinWidth": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				},
+				"widthToHeight": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				},
+				"thirds": {
+					"type": "object",
+					"properties": {
+						"upper": {
+							"type": "object",
+							"properties": {
+								"value": {
+									"type": [
+										"number",
+										"null"
+									]
+								},
+								"unit": {
+									"type": "string",
+									"enum": [
+										"mm",
+										"deg",
+										"ratio"
+									]
+								},
+								"confidence": {
+									"type": "number",
+									"minimum": 0,
+									"maximum": 1
+								},
+								"sd": {
+									"type": [
+										"number",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"value",
+								"unit",
+								"confidence",
+								"sd"
+							],
+							"additionalProperties": false
+						},
+						"middle": {
+							"type": "object",
+							"properties": {
+								"value": {
+									"type": [
+										"number",
+										"null"
+									]
+								},
+								"unit": {
+									"type": "string",
+									"enum": [
+										"mm",
+										"deg",
+										"ratio"
+									]
+								},
+								"confidence": {
+									"type": "number",
+									"minimum": 0,
+									"maximum": 1
+								},
+								"sd": {
+									"type": [
+										"number",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"value",
+								"unit",
+								"confidence",
+								"sd"
+							],
+							"additionalProperties": false
+						},
+						"lower": {
+							"type": "object",
+							"properties": {
+								"value": {
+									"type": [
+										"number",
+										"null"
+									]
+								},
+								"unit": {
+									"type": "string",
+									"enum": [
+										"mm",
+										"deg",
+										"ratio"
+									]
+								},
+								"confidence": {
+									"type": "number",
+									"minimum": 0,
+									"maximum": 1
+								},
+								"sd": {
+									"type": [
+										"number",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"value",
+								"unit",
+								"confidence",
+								"sd"
+							],
+							"additionalProperties": false
+						}
+					},
+					"required": [
+						"upper",
+						"middle",
+						"lower"
+					],
+					"additionalProperties": false
+				},
+				"shape": {
+					"type": "string",
+					"enum": [
+						"oval",
+						"round",
+						"square",
+						"heart",
+						"long"
+					]
+				}
+			},
+			"required": [
+				"height",
+				"width",
+				"jawWidth",
+				"chinWidth",
+				"widthToHeight",
+				"thirds",
+				"shape"
+			],
+			"additionalProperties": false
+		},
+		"eyes": {
+			"type": "object",
+			"properties": {
+				"interpupillary": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				},
+				"innerDistance": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				},
+				"outerDistance": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				},
+				"left": {
+					"type": "object",
+					"properties": {
+						"width": {
+							"type": "object",
+							"properties": {
+								"value": {
+									"type": [
+										"number",
+										"null"
+									]
+								},
+								"unit": {
+									"type": "string",
+									"enum": [
+										"mm",
+										"deg",
+										"ratio"
+									]
+								},
+								"confidence": {
+									"type": "number",
+									"minimum": 0,
+									"maximum": 1
+								},
+								"sd": {
+									"type": [
+										"number",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"value",
+								"unit",
+								"confidence",
+								"sd"
+							],
+							"additionalProperties": false
+						},
+						"openHeight": {
+							"type": "object",
+							"properties": {
+								"value": {
+									"type": [
+										"number",
+										"null"
+									]
+								},
+								"unit": {
+									"type": "string",
+									"enum": [
+										"mm",
+										"deg",
+										"ratio"
+									]
+								},
+								"confidence": {
+									"type": "number",
+									"minimum": 0,
+									"maximum": 1
+								},
+								"sd": {
+									"type": [
+										"number",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"value",
+								"unit",
+								"confidence",
+								"sd"
+							],
+							"additionalProperties": false
+						},
+						"tiltDeg": {
+							"type": "object",
+							"properties": {
+								"value": {
+									"type": [
+										"number",
+										"null"
+									]
+								},
+								"unit": {
+									"type": "string",
+									"enum": [
+										"mm",
+										"deg",
+										"ratio"
+									]
+								},
+								"confidence": {
+									"type": "number",
+									"minimum": 0,
+									"maximum": 1
+								},
+								"sd": {
+									"type": [
+										"number",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"value",
+								"unit",
+								"confidence",
+								"sd"
+							],
+							"additionalProperties": false
+						},
+						"irisVisibleRatio": {
+							"type": "object",
+							"properties": {
+								"value": {
+									"type": [
+										"number",
+										"null"
+									]
+								},
+								"unit": {
+									"type": "string",
+									"enum": [
+										"mm",
+										"deg",
+										"ratio"
+									]
+								},
+								"confidence": {
+									"type": "number",
+									"minimum": 0,
+									"maximum": 1
+								},
+								"sd": {
+									"type": [
+										"number",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"value",
+								"unit",
+								"confidence",
+								"sd"
+							],
+							"additionalProperties": false
+						}
+					},
+					"required": [
+						"width",
+						"openHeight",
+						"tiltDeg",
+						"irisVisibleRatio"
+					],
+					"additionalProperties": false
+				},
+				"right": {
+					"type": "object",
+					"properties": {
+						"width": {
+							"type": "object",
+							"properties": {
+								"value": {
+									"type": [
+										"number",
+										"null"
+									]
+								},
+								"unit": {
+									"type": "string",
+									"enum": [
+										"mm",
+										"deg",
+										"ratio"
+									]
+								},
+								"confidence": {
+									"type": "number",
+									"minimum": 0,
+									"maximum": 1
+								},
+								"sd": {
+									"type": [
+										"number",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"value",
+								"unit",
+								"confidence",
+								"sd"
+							],
+							"additionalProperties": false
+						},
+						"openHeight": {
+							"type": "object",
+							"properties": {
+								"value": {
+									"type": [
+										"number",
+										"null"
+									]
+								},
+								"unit": {
+									"type": "string",
+									"enum": [
+										"mm",
+										"deg",
+										"ratio"
+									]
+								},
+								"confidence": {
+									"type": "number",
+									"minimum": 0,
+									"maximum": 1
+								},
+								"sd": {
+									"type": [
+										"number",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"value",
+								"unit",
+								"confidence",
+								"sd"
+							],
+							"additionalProperties": false
+						},
+						"tiltDeg": {
+							"type": "object",
+							"properties": {
+								"value": {
+									"type": [
+										"number",
+										"null"
+									]
+								},
+								"unit": {
+									"type": "string",
+									"enum": [
+										"mm",
+										"deg",
+										"ratio"
+									]
+								},
+								"confidence": {
+									"type": "number",
+									"minimum": 0,
+									"maximum": 1
+								},
+								"sd": {
+									"type": [
+										"number",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"value",
+								"unit",
+								"confidence",
+								"sd"
+							],
+							"additionalProperties": false
+						},
+						"irisVisibleRatio": {
+							"type": "object",
+							"properties": {
+								"value": {
+									"type": [
+										"number",
+										"null"
+									]
+								},
+								"unit": {
+									"type": "string",
+									"enum": [
+										"mm",
+										"deg",
+										"ratio"
+									]
+								},
+								"confidence": {
+									"type": "number",
+									"minimum": 0,
+									"maximum": 1
+								},
+								"sd": {
+									"type": [
+										"number",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"value",
+								"unit",
+								"confidence",
+								"sd"
+							],
+							"additionalProperties": false
+						}
+					},
+					"required": [
+						"width",
+						"openHeight",
+						"tiltDeg",
+						"irisVisibleRatio"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"interpupillary",
+				"innerDistance",
+				"outerDistance",
+				"left",
+				"right"
+			],
+			"additionalProperties": false
+		},
+		"brows": {
+			"type": "object",
+			"properties": {
+				"left": {
+					"type": "object",
+					"properties": {
+						"length": {
+							"type": "object",
+							"properties": {
+								"value": {
+									"type": [
+										"number",
+										"null"
+									]
+								},
+								"unit": {
+									"type": "string",
+									"enum": [
+										"mm",
+										"deg",
+										"ratio"
+									]
+								},
+								"confidence": {
+									"type": "number",
+									"minimum": 0,
+									"maximum": 1
+								},
+								"sd": {
+									"type": [
+										"number",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"value",
+								"unit",
+								"confidence",
+								"sd"
+							],
+							"additionalProperties": false
+						},
+						"archHeight": {
+							"type": "object",
+							"properties": {
+								"value": {
+									"type": [
+										"number",
+										"null"
+									]
+								},
+								"unit": {
+									"type": "string",
+									"enum": [
+										"mm",
+										"deg",
+										"ratio"
+									]
+								},
+								"confidence": {
+									"type": "number",
+									"minimum": 0,
+									"maximum": 1
+								},
+								"sd": {
+									"type": [
+										"number",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"value",
+								"unit",
+								"confidence",
+								"sd"
+							],
+							"additionalProperties": false
+						},
+						"tiltDeg": {
+							"type": "object",
+							"properties": {
+								"value": {
+									"type": [
+										"number",
+										"null"
+									]
+								},
+								"unit": {
+									"type": "string",
+									"enum": [
+										"mm",
+										"deg",
+										"ratio"
+									]
+								},
+								"confidence": {
+									"type": "number",
+									"minimum": 0,
+									"maximum": 1
+								},
+								"sd": {
+									"type": [
+										"number",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"value",
+								"unit",
+								"confidence",
+								"sd"
+							],
+							"additionalProperties": false
+						},
+						"toEyeDistance": {
+							"type": "object",
+							"properties": {
+								"value": {
+									"type": [
+										"number",
+										"null"
+									]
+								},
+								"unit": {
+									"type": "string",
+									"enum": [
+										"mm",
+										"deg",
+										"ratio"
+									]
+								},
+								"confidence": {
+									"type": "number",
+									"minimum": 0,
+									"maximum": 1
+								},
+								"sd": {
+									"type": [
+										"number",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"value",
+								"unit",
+								"confidence",
+								"sd"
+							],
+							"additionalProperties": false
+						}
+					},
+					"required": [
+						"length",
+						"archHeight",
+						"tiltDeg",
+						"toEyeDistance"
+					],
+					"additionalProperties": false
+				},
+				"right": {
+					"type": "object",
+					"properties": {
+						"length": {
+							"type": "object",
+							"properties": {
+								"value": {
+									"type": [
+										"number",
+										"null"
+									]
+								},
+								"unit": {
+									"type": "string",
+									"enum": [
+										"mm",
+										"deg",
+										"ratio"
+									]
+								},
+								"confidence": {
+									"type": "number",
+									"minimum": 0,
+									"maximum": 1
+								},
+								"sd": {
+									"type": [
+										"number",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"value",
+								"unit",
+								"confidence",
+								"sd"
+							],
+							"additionalProperties": false
+						},
+						"archHeight": {
+							"type": "object",
+							"properties": {
+								"value": {
+									"type": [
+										"number",
+										"null"
+									]
+								},
+								"unit": {
+									"type": "string",
+									"enum": [
+										"mm",
+										"deg",
+										"ratio"
+									]
+								},
+								"confidence": {
+									"type": "number",
+									"minimum": 0,
+									"maximum": 1
+								},
+								"sd": {
+									"type": [
+										"number",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"value",
+								"unit",
+								"confidence",
+								"sd"
+							],
+							"additionalProperties": false
+						},
+						"tiltDeg": {
+							"type": "object",
+							"properties": {
+								"value": {
+									"type": [
+										"number",
+										"null"
+									]
+								},
+								"unit": {
+									"type": "string",
+									"enum": [
+										"mm",
+										"deg",
+										"ratio"
+									]
+								},
+								"confidence": {
+									"type": "number",
+									"minimum": 0,
+									"maximum": 1
+								},
+								"sd": {
+									"type": [
+										"number",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"value",
+								"unit",
+								"confidence",
+								"sd"
+							],
+							"additionalProperties": false
+						},
+						"toEyeDistance": {
+							"type": "object",
+							"properties": {
+								"value": {
+									"type": [
+										"number",
+										"null"
+									]
+								},
+								"unit": {
+									"type": "string",
+									"enum": [
+										"mm",
+										"deg",
+										"ratio"
+									]
+								},
+								"confidence": {
+									"type": "number",
+									"minimum": 0,
+									"maximum": 1
+								},
+								"sd": {
+									"type": [
+										"number",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"value",
+								"unit",
+								"confidence",
+								"sd"
+							],
+							"additionalProperties": false
+						}
+					},
+					"required": [
+						"length",
+						"archHeight",
+						"tiltDeg",
+						"toEyeDistance"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"left",
+				"right"
+			],
+			"additionalProperties": false
+		},
+		"nose": {
+			"type": "object",
+			"properties": {
+				"length": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				},
+				"width": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				},
+				"bridgeWidth": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				},
+				"tipProjection": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"length",
+				"width",
+				"bridgeWidth",
+				"tipProjection"
+			],
+			"additionalProperties": false
+		},
+		"mouth": {
+			"type": "object",
+			"properties": {
+				"width": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				},
+				"upperLipHeight": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				},
+				"lowerLipHeight": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				},
+				"philtrum": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				},
+				"cornerTiltDeg": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"width",
+				"upperLipHeight",
+				"lowerLipHeight",
+				"philtrum",
+				"cornerTiltDeg"
+			],
+			"additionalProperties": false
+		},
+		"jaw": {
+			"type": "object",
+			"properties": {
+				"angleDeg": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				},
+				"chinHeight": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				},
+				"chinProjection": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"angleDeg",
+				"chinHeight",
+				"chinProjection"
+			],
+			"additionalProperties": false
+		},
+		"asymmetry": {
+			"type": "object",
+			"properties": {
+				"eyeHeightDiff": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				},
+				"browHeightDiff": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				},
+				"mouthCornerDiff": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				},
+				"noseDeviation": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": [
+								"number",
+								"null"
+							]
+						},
+						"unit": {
+							"type": "string",
+							"enum": [
+								"mm",
+								"deg",
+								"ratio"
+							]
+						},
+						"confidence": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"sd": {
+							"type": [
+								"number",
+								"null"
+							]
+						}
+					},
+					"required": [
+						"value",
+						"unit",
+						"confidence",
+						"sd"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"eyeHeightDiff",
+				"browHeightDiff",
+				"mouthCornerDiff",
+				"noseDeviation"
+			],
+			"additionalProperties": false
+		},
+		"colors": {
+			"type": "object",
+			"properties": {
+				"skin": {
+					"type": [
+						"string",
+						"null"
+					]
+				},
+				"hair": {
+					"type": [
+						"string",
+						"null"
+					]
+				},
+				"iris": {
+					"type": [
+						"string",
+						"null"
+					]
+				},
+				"lip": {
+					"type": [
+						"string",
+						"null"
+					]
+				}
+			},
+			"required": [
+				"skin",
+				"hair",
+				"iris",
+				"lip"
+			],
+			"additionalProperties": false
+		},
+		"notes": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			}
+		}
+	},
+	"required": [
+		"version",
+		"coordinateSystem",
+		"scale",
+		"frames",
+		"keypoints",
+		"face",
+		"eyes",
+		"brows",
+		"nose",
+		"mouth",
+		"jaw",
+		"asymmetry",
+		"colors",
+		"notes"
+	],
+	"additionalProperties": false
+}

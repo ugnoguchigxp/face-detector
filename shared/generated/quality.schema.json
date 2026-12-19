@@ -1,0 +1,74 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"version": {
+			"type": "number",
+			"const": 1
+		},
+		"segments": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"t0": {
+						"type": "number"
+					},
+					"t1": {
+						"type": "number"
+					},
+					"usable": {
+						"type": "boolean"
+					},
+					"eyeDistancePx": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"brightness": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"motion": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"reasons": {
+						"type": "array",
+						"items": {
+							"type": "string",
+							"enum": [
+								"no_face",
+								"face_too_small",
+								"too_dark",
+								"too_bright",
+								"too_much_motion",
+								"low_fps"
+							]
+						}
+					}
+				},
+				"required": [
+					"t0",
+					"t1",
+					"usable",
+					"eyeDistancePx",
+					"brightness",
+					"motion",
+					"reasons"
+				],
+				"additionalProperties": false
+			}
+		}
+	},
+	"required": [
+		"version",
+		"segments"
+	],
+	"additionalProperties": false
+}

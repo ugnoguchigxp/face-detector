@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "stage": "expression",
+ "status": "ok",
+ "reason": null,
+ "message": null,
+ "startedAt": "2026-12-16T00:00:00.000Z",
+ "finishedAt": "2026-12-16T00:00:05.000Z",
+ "models": [],
+ "metrics": [
+  {
+   "key": "expression.dominant",
+   "value": "neutral",
+   "unit": "category",
+   "confidence": 0.8,
+   "window": null,
+   "method": "fixture",
+   "quality": {
+    "usableRatio": null,
+    "notes": []
+   },
+   "detail": {
+    "distribution": {
+     "neutral": 0.82,
+     "happy": 0.1,
+     "surprise": 0.05,
+     "sad": 0.03
+    }
+   }
+  },
+  {
+   "key": "expression.valence",
+   "value": 0.05,
+   "unit": "score",
+   "confidence": 0.6,
+   "window": null,
+   "method": "fixture",
+   "quality": {
+    "usableRatio": null,
+    "notes": []
+   },
+   "detail": {}
+  },
+  {
+   "key": "expression.arousal",
+   "value": 0.1,
+   "unit": "score",
+   "confidence": 0.6,
+   "window": null,
+   "method": "fixture",
+   "quality": {
+    "usableRatio": null,
+    "notes": []
+   },
+   "detail": {}
+  }
+ ],
+ "segments": [
+  {
+   "kind": "expression.episode",
+   "t0": 0.0,
+   "t1": 15.0,
+   "label": "neutral",
+   "confidence": 0.8,
+   "data": {
+    "valence": 0.0,
+    "arousal": 0.05,
+    "topAus": []
+   }
+  },
+  {
+   "kind": "expression.episode",
+   "t0": 15.0,
+   "t1": 19.0,
+   "label": "neutral",
+   "confidence": 0.6,
+   "data": {
+    "valence": 0.1,
+    "arousal": 0.3,
+    "topAus": [
+     "AU25",
+     "AU26"
+    ]
+   }
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "timeseries",
+   "name": "expression.au",
+   "path": "au.json",
+   "mediaType": "application/json",
+   "description": "顔の筋肉の動き（AU）"
+  },
+  {
+   "kind": "timeseries",
+   "name": "expression.valence_arousal",
+   "path": "valence_arousal.json",
+   "mediaType": "application/json",
+   "description": "快・不快と覚醒の推移"
+  }
+ ]
+}

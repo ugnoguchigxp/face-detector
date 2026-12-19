@@ -1,0 +1,126 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"version": {
+			"type": "number",
+			"const": 1
+		},
+		"generatedAt": {
+			"type": "string"
+		},
+		"findings": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"title": {
+						"type": "string"
+					},
+					"statement": {
+						"type": "string"
+					},
+					"confidence": {
+						"type": "number",
+						"minimum": 0,
+						"maximum": 1
+					},
+					"evidence": {
+						"minItems": 1,
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"source": {
+									"type": "string"
+								},
+								"text": {
+									"type": "string"
+								},
+								"t0": {
+									"type": [
+										"number",
+										"null"
+									]
+								},
+								"t1": {
+									"type": [
+										"number",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"source",
+								"text",
+								"t0",
+								"t1"
+							],
+							"additionalProperties": false
+						}
+					}
+				},
+				"required": [
+					"id",
+					"title",
+					"statement",
+					"confidence",
+					"evidence"
+				],
+				"additionalProperties": false
+			}
+		},
+		"scene": {
+			"anyOf": [
+				{
+					"type": "object",
+					"properties": {
+						"clothing": {
+							"type": "string"
+						},
+						"environment": {
+							"type": "string"
+						},
+						"lighting": {
+							"type": "string"
+						},
+						"camera": {
+							"type": "string"
+						}
+					},
+					"required": [
+						"clothing",
+						"environment",
+						"lighting",
+						"camera"
+					],
+					"additionalProperties": false
+				},
+				{
+					"type": "null"
+				}
+			]
+		},
+		"narrative": {
+			"type": [
+				"string",
+				"null"
+			]
+		},
+		"disclaimer": {
+			"type": "string"
+		}
+	},
+	"required": [
+		"version",
+		"generatedAt",
+		"findings",
+		"scene",
+		"narrative",
+		"disclaimer"
+	],
+	"additionalProperties": false
+}

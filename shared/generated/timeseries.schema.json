@@ -1,0 +1,45 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"version": {
+			"type": "number",
+			"const": 1
+		},
+		"name": {
+			"type": "string"
+		},
+		"unit": {
+			"type": "string"
+		},
+		"t": {
+			"type": "array",
+			"items": {
+				"type": "number"
+			}
+		},
+		"series": {
+			"type": "object",
+			"propertyNames": {
+				"type": "string"
+			},
+			"additionalProperties": {
+				"type": "array",
+				"items": {
+					"type": [
+						"number",
+						"null"
+					]
+				}
+			}
+		}
+	},
+	"required": [
+		"version",
+		"name",
+		"unit",
+		"t",
+		"series"
+	],
+	"additionalProperties": false
+}

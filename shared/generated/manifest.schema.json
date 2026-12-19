@@ -1,0 +1,115 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"version": {
+			"type": "number",
+			"const": 1
+		},
+		"jobId": {
+			"type": "string"
+		},
+		"videoId": {
+			"type": "string"
+		},
+		"videoPath": {
+			"type": "string"
+		},
+		"jobDir": {
+			"type": "string"
+		},
+		"dataDir": {
+			"type": "string"
+		},
+		"modelsDir": {
+			"type": "string"
+		},
+		"scopes": {
+			"type": "array",
+			"items": {
+				"type": "string",
+				"enum": [
+					"vitals",
+					"appearance",
+					"ethnicity",
+					"expression",
+					"speech",
+					"faceparts",
+					"external_api"
+				]
+			}
+		},
+		"stages": {
+			"type": "array",
+			"items": {
+				"type": "string",
+				"enum": [
+					"prepare",
+					"speech",
+					"vitals",
+					"appearance",
+					"ethnicity",
+					"expression",
+					"voice",
+					"lipsync",
+					"faceparts",
+					"report"
+				]
+			}
+		},
+		"subjectHint": {
+			"anyOf": [
+				{
+					"type": "object",
+					"properties": {
+						"t": {
+							"type": "number",
+							"minimum": 0
+						},
+						"x": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"y": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						}
+					},
+					"required": [
+						"t",
+						"x",
+						"y"
+					],
+					"additionalProperties": false
+				},
+				{
+					"type": "null"
+				}
+			]
+		},
+		"language": {
+			"type": "string",
+			"enum": [
+				"auto",
+				"ja",
+				"en"
+			]
+		}
+	},
+	"required": [
+		"version",
+		"jobId",
+		"videoId",
+		"videoPath",
+		"jobDir",
+		"dataDir",
+		"modelsDir",
+		"scopes",
+		"stages",
+		"subjectHint",
+		"language"
+	],
+	"additionalProperties": false
+}

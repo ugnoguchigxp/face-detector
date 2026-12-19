@@ -1,0 +1,32 @@
+services:
+  data-init:
+    build: .
+    user: "0:0"
+    entrypoint: ["sh", "/app/scripts/init-data-dir.sh"]
+    healthcheck:
+      disable: true
+    restart: "no"
+    volumes:
+      - ./data:/data
+  app:
+    build: .
+    stop_grace_period: 15s
+    depends_on:
+      data-init:
+        condition: service_completed_successfully
+    ports:
+      - "5173:5173"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 5173
+      DATABASE_URL: /data/sqlite.db
+      JWT_SECRET: ${COMPOSE_JWT_SECRET:?Set COMPOSE_JWT_SECRET to a 32+ character production secret before running docker compose.}
+      WORKER_TOKEN: ${COMPOSE_WORKER_TOKEN:?Set COMPOSE_WORKER_TOKEN to a 32+ character secret before running docker compose.}
+      APP_URL: http://localhost:5173
+      CORS_ORIGINS: http://localhost:5173
+      AUTH_COOKIE_SECURE: "false"
+      AUTH_COOKIE_SAME_SITE: lax
+      SECURITY_HEADERS_MODE: http
+    volumes:
+      - ./data:/data

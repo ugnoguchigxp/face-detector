@@ -1,0 +1,380 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"schemaVersion": {
+			"type": "number",
+			"const": 1
+		},
+		"stage": {
+			"type": "string",
+			"enum": [
+				"prepare",
+				"speech",
+				"vitals",
+				"appearance",
+				"ethnicity",
+				"expression",
+				"voice",
+				"lipsync",
+				"faceparts",
+				"report"
+			]
+		},
+		"status": {
+			"type": "string",
+			"enum": [
+				"ok",
+				"skipped",
+				"failed"
+			]
+		},
+		"reason": {
+			"anyOf": [
+				{
+					"type": "string",
+					"enum": [
+						"scope_missing",
+						"dependency_failed",
+						"no_face",
+						"subject_ambiguous",
+						"no_audio",
+						"no_speech",
+						"too_short",
+						"low_quality",
+						"unsupported_language",
+						"model_unavailable",
+						"crashed",
+						"timeout",
+						"invalid_result",
+						"canceled"
+					]
+				},
+				{
+					"type": "null"
+				}
+			]
+		},
+		"message": {
+			"type": [
+				"string",
+				"null"
+			]
+		},
+		"startedAt": {
+			"type": "string"
+		},
+		"finishedAt": {
+			"type": "string"
+		},
+		"models": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string"
+					},
+					"version": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					},
+					"source": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"name",
+					"version",
+					"license",
+					"source"
+				],
+				"additionalProperties": false
+			}
+		},
+		"metrics": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"key": {
+						"type": "string",
+						"enum": [
+							"vitals.heart_rate",
+							"vitals.hrv_rmssd",
+							"vitals.resp_rate",
+							"vitals.blink_rate",
+							"vitals.perclos",
+							"appearance.eye_color",
+							"appearance.hair_color",
+							"appearance.skin_tone",
+							"appearance.dark_circle",
+							"appearance.complexion_redness",
+							"ethnicity.estimate",
+							"expression.dominant",
+							"expression.valence",
+							"expression.arousal",
+							"speech.language",
+							"speech.speech_ratio",
+							"speech.word_count",
+							"speech.speech_rate",
+							"voice.pitch_mean",
+							"voice.pause_ratio",
+							"voice.emotion_dominant",
+							"lipsync.av_offset",
+							"lipsync.sync_confidence",
+							"lipsync.subject_speaking_ratio",
+							"lipsync.vsr_state",
+							"faceparts.face_shape",
+							"faceparts.frames_used",
+							"report.finding_count"
+						]
+					},
+					"value": {
+						"type": [
+							"number",
+							"string",
+							"null"
+						]
+					},
+					"unit": {
+						"type": "string",
+						"enum": [
+							"bpm",
+							"ms",
+							"breaths_per_min",
+							"per_min",
+							"ratio",
+							"category",
+							"monk_scale",
+							"delta_l",
+							"lab_a",
+							"score",
+							"count",
+							"words_per_min",
+							"chars_per_min",
+							"hz"
+						]
+					},
+					"confidence": {
+						"anyOf": [
+							{
+								"type": "number",
+								"minimum": 0,
+								"maximum": 1
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"window": {
+						"anyOf": [
+							{
+								"type": "object",
+								"properties": {
+									"t0": {
+										"type": "number"
+									},
+									"t1": {
+										"type": "number"
+									}
+								},
+								"required": [
+									"t0",
+									"t1"
+								],
+								"additionalProperties": false
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"method": {
+						"type": "string"
+					},
+					"quality": {
+						"type": "object",
+						"properties": {
+							"usableRatio": {
+								"anyOf": [
+									{
+										"type": "number",
+										"minimum": 0,
+										"maximum": 1
+									},
+									{
+										"type": "null"
+									}
+								]
+							},
+							"notes": {
+								"type": "array",
+								"items": {
+									"type": "string"
+								}
+							}
+						},
+						"required": [
+							"usableRatio",
+							"notes"
+						],
+						"additionalProperties": false
+					},
+					"detail": {
+						"type": "object",
+						"propertyNames": {
+							"type": "string"
+						},
+						"additionalProperties": {}
+					}
+				},
+				"required": [
+					"key",
+					"value",
+					"unit",
+					"confidence",
+					"window",
+					"method",
+					"quality",
+					"detail"
+				],
+				"additionalProperties": false
+			}
+		},
+		"segments": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"kind": {
+						"type": "string",
+						"enum": [
+							"prepare.unusable",
+							"speech.utterance",
+							"speech.word",
+							"expression.episode",
+							"voice.emotion",
+							"lipsync.speaking",
+							"lipsync.utterance"
+						]
+					},
+					"t0": {
+						"type": "number"
+					},
+					"t1": {
+						"type": "number"
+					},
+					"label": {
+						"type": "string"
+					},
+					"confidence": {
+						"anyOf": [
+							{
+								"type": "number",
+								"minimum": 0,
+								"maximum": 1
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"data": {
+						"type": "object",
+						"propertyNames": {
+							"type": "string"
+						},
+						"additionalProperties": {}
+					}
+				},
+				"required": [
+					"kind",
+					"t0",
+					"t1",
+					"label",
+					"confidence",
+					"data"
+				],
+				"additionalProperties": false
+			}
+		},
+		"artifacts": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"kind": {
+						"type": "string",
+						"enum": [
+							"timeseries",
+							"image",
+							"report",
+							"json",
+							"text"
+						]
+					},
+					"name": {
+						"type": "string",
+						"enum": [
+							"prepare.quality",
+							"prepare.track_overlay",
+							"vitals.pulse_wave",
+							"vitals.heart_rate",
+							"vitals.resp_wave",
+							"vitals.roi_overlay",
+							"appearance.roi_overlay",
+							"appearance.swatches",
+							"expression.au",
+							"expression.valence_arousal",
+							"voice.pitch",
+							"lipsync.mouth_audio",
+							"faceparts.spec",
+							"faceparts.brief",
+							"faceparts.overlay",
+							"faceparts.reference_front",
+							"faceparts.reference_side",
+							"report.report"
+						]
+					},
+					"path": {
+						"type": "string",
+						"minLength": 1
+					},
+					"mediaType": {
+						"type": "string",
+						"pattern": "^[A-Za-z0-9.+-]+\\/[A-Za-z0-9.+-]+(; charset=[A-Za-z0-9-]+)?$"
+					},
+					"description": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"kind",
+					"name",
+					"path",
+					"mediaType",
+					"description"
+				],
+				"additionalProperties": false
+			}
+		}
+	},
+	"required": [
+		"schemaVersion",
+		"stage",
+		"status",
+		"reason",
+		"message",
+		"startedAt",
+		"finishedAt",
+		"models",
+		"metrics",
+		"segments",
+		"artifacts"
+	],
+	"additionalProperties": false
+}

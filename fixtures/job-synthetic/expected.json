@@ -1,0 +1,230 @@
+{
+ "irisDiameterMm": 11.7,
+ "keypoints": {
+  "pupil_l": [
+   31.511,
+   0.0,
+   0.0
+  ],
+  "pupil_r": [
+   -31.511,
+   0.0,
+   0.0
+  ],
+  "eye_inner_l": [
+   18.564,
+   -0.44,
+   -0.684
+  ],
+  "eye_inner_r": [
+   -18.564,
+   -0.44,
+   -0.684
+  ],
+  "eye_outer_l": [
+   44.459,
+   0.348,
+   -6.529
+  ],
+  "eye_outer_r": [
+   -44.459,
+   0.348,
+   -6.529
+  ],
+  "eye_top_l": [
+   31.772,
+   3.349,
+   0.506
+  ],
+  "eye_top_r": [
+   -31.772,
+   3.349,
+   0.506
+  ],
+  "eye_bottom_l": [
+   31.772,
+   -3.349,
+   -0.506
+  ],
+  "eye_bottom_r": [
+   -31.772,
+   -3.349,
+   -0.506
+  ],
+  "brow_inner_l": [
+   13.956,
+   23.828,
+   14.897
+  ],
+  "brow_inner_r": [
+   -13.956,
+   23.828,
+   14.897
+  ],
+  "brow_peak_l": [
+   39.866,
+   24.803,
+   6.4
+  ],
+  "brow_peak_r": [
+   -39.866,
+   24.803,
+   6.4
+  ],
+  "brow_outer_l": [
+   57.21,
+   16.254,
+   -9.955
+  ],
+  "brow_outer_r": [
+   -57.21,
+   16.254,
+   -9.955
+  ],
+  "nasion": [
+   0.0,
+   6.418,
+   14.097
+  ],
+  "nose_tip": [
+   0.0,
+   -30.924,
+   37.602
+  ],
+  "subnasale": [
+   0.0,
+   -47.182,
+   22.319
+  ],
+  "alar_l": [
+   17.858,
+   -36.075,
+   10.241
+  ],
+  "alar_r": [
+   -17.858,
+   -36.075,
+   10.241
+  ],
+  "mouth_corner_l": [
+   24.562,
+   -69.718,
+   4.575
+  ],
+  "mouth_corner_r": [
+   -24.562,
+   -69.718,
+   4.575
+  ],
+  "lip_top": [
+   0.0,
+   -60.356,
+   21.532
+  ],
+  "stomion": [
+   0.0,
+   -68.976,
+   14.858
+  ],
+  "lip_bottom": [
+   0.0,
+   -79.943,
+   17.091
+  ],
+  "chin_tip": [
+   0.0,
+   -120.326,
+   4.382
+  ],
+  "jaw_angle_l": [
+   59.405,
+   -88.528,
+   -44.578
+  ],
+  "jaw_angle_r": [
+   -59.405,
+   -88.528,
+   -44.578
+  ],
+  "cheek_l": [
+   76.642,
+   -19.561,
+   -62.622
+  ],
+  "cheek_r": [
+   -76.642,
+   -19.561,
+   -62.622
+  ],
+  "forehead_top": [
+   0.0,
+   56.326,
+   6.552
+  ]
+ },
+ "measurements": {
+  "face.height": 176.6516,
+  "face.width": 153.2836,
+  "face.jawWidth": 118.8105,
+  "face.chinWidth": 46.1795,
+  "eyes.interpupillary": 63.0229,
+  "eyes.innerDistance": 37.1286,
+  "eyes.outerDistance": 88.9172,
+  "nose.length": 53.6005,
+  "nose.width": 35.7159,
+  "nose.bridgeWidth": 18.0289,
+  "nose.tipProjection": 15.2831,
+  "mouth.width": 49.1241,
+  "mouth.upperLipHeight": 8.6201,
+  "mouth.lowerLipHeight": 10.9671,
+  "mouth.philtrum": 13.1738,
+  "jaw.chinHeight": 40.3826,
+  "jaw.chinProjection": -17.9378,
+  "asymmetry.eyeHeightDiff": 0.0,
+  "asymmetry.browHeightDiff": 0.0,
+  "asymmetry.mouthCornerDiff": 0.0,
+  "asymmetry.noseDeviation": 0.0,
+  "face.widthToHeight": 0.8677,
+  "face.thirds.upper": 0.184,
+  "face.thirds.middle": 0.402,
+  "face.thirds.lower": 0.4141,
+  "eyes.left.width": 25.9062,
+  "eyes.left.openHeight": 6.6987,
+  "eyes.left.tiltDeg": 1.7419,
+  "eyes.left.irisVisibleRatio": 0.5725,
+  "brows.left.length": 43.9114,
+  "brows.left.archHeight": 5.4294,
+  "brows.left.tiltDeg": -9.932,
+  "brows.left.toEyeDistance": 21.4535,
+  "eyes.right.width": 25.9062,
+  "eyes.right.openHeight": 6.6987,
+  "eyes.right.tiltDeg": 1.7419,
+  "eyes.right.irisVisibleRatio": 0.5725,
+  "brows.right.length": 43.9114,
+  "brows.right.archHeight": 5.4294,
+  "brows.right.tiltDeg": -9.932,
+  "brows.right.toEyeDistance": 21.4535,
+  "mouth.cornerTiltDeg": -1.7304,
+  "jaw.angleDeg": 155.1547
+ },
+ "speech": {
+  "text": "The quick brown fox jumps over the lazy dog near the river bank",
+  "start": 15.0,
+  "end": 18.931,
+  "language": "en"
+ },
+ "vitals": {
+  "heartRateBpm": 72.0,
+  "respRatePerMin": 15.0,
+  "blinkTimes": [
+   2.0,
+   5.0,
+   9.5,
+   15.0,
+   18.0
+  ]
+ },
+ "lipsync": {
+  "avOffsetMs": 0.0
+ }
+}

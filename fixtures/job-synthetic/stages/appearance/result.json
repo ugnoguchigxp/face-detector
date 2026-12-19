@@ -1,0 +1,139 @@
+{
+ "schemaVersion": 1,
+ "stage": "appearance",
+ "status": "ok",
+ "reason": null,
+ "message": null,
+ "startedAt": "2026-12-16T00:00:00.000Z",
+ "finishedAt": "2026-12-16T00:00:05.000Z",
+ "models": [],
+ "metrics": [
+  {
+   "key": "appearance.eye_color",
+   "value": "brown",
+   "unit": "category",
+   "confidence": 0.7,
+   "window": null,
+   "method": "iris-lab",
+   "quality": {
+    "usableRatio": null,
+    "notes": []
+   },
+   "detail": {
+    "hex": "#5A3A22",
+    "lab": [
+     29.0,
+     11.0,
+     19.0
+    ]
+   }
+  },
+  {
+   "key": "appearance.hair_color",
+   "value": "black",
+   "unit": "category",
+   "confidence": 0.8,
+   "window": null,
+   "method": "hair-lab",
+   "quality": {
+    "usableRatio": null,
+    "notes": []
+   },
+   "detail": {
+    "hex": "#1E1A18",
+    "lab": [
+     10.0,
+     1.5,
+     2.0
+    ],
+    "grayRatio": 0.02
+   }
+  },
+  {
+   "key": "appearance.skin_tone",
+   "value": 4.0,
+   "unit": "monk_scale",
+   "confidence": 0.6,
+   "window": null,
+   "method": "ita",
+   "quality": {
+    "usableRatio": null,
+    "notes": [
+     "照明の色の補正をしていないため、目安です。"
+    ]
+   },
+   "detail": {
+    "hex": "#C8967D",
+    "lab": [
+     66.0,
+     15.0,
+     19.0
+    ],
+    "itaDeg": 40.1
+   }
+  },
+  {
+   "key": "appearance.dark_circle",
+   "value": 3.2,
+   "unit": "delta_l",
+   "confidence": 0.5,
+   "window": null,
+   "method": "under-eye-vs-cheek",
+   "quality": {
+    "usableRatio": null,
+    "notes": []
+   },
+   "detail": {
+    "deltaA": 0.8,
+    "deltaB": -1.1,
+    "type": "vascular",
+    "left": 3.0,
+    "right": 3.4
+   }
+  },
+  {
+   "key": "appearance.complexion_redness",
+   "value": 15.0,
+   "unit": "lab_a",
+   "confidence": 0.5,
+   "window": null,
+   "method": "cheek-lab",
+   "quality": {
+    "usableRatio": null,
+    "notes": []
+   },
+   "detail": {
+    "cheekLab": [
+     66.0,
+     15.0,
+     19.0
+    ],
+    "lipLab": [
+     52.0,
+     30.0,
+     18.0
+    ],
+    "hemoglobinIndex": 0.42,
+    "melaninIndex": 0.31,
+    "calibrated": false
+   }
+  }
+ ],
+ "segments": [],
+ "artifacts": [
+  {
+   "kind": "image",
+   "name": "appearance.roi_overlay",
+   "path": "debug/roi.jpg",
+   "mediaType": "image/jpeg",
+   "description": "使った領域"
+  },
+  {
+   "kind": "image",
+   "name": "appearance.swatches",
+   "path": "swatches.jpg",
+   "mediaType": "image/jpeg",
+   "description": "抽出した色の見本"
+  }
+ ]
+}

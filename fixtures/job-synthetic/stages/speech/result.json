@@ -1,0 +1,217 @@
+{
+ "schemaVersion": 1,
+ "stage": "speech",
+ "status": "ok",
+ "reason": null,
+ "message": null,
+ "startedAt": "2026-12-16T00:00:00.000Z",
+ "finishedAt": "2026-12-16T00:00:05.000Z",
+ "models": [
+  {
+   "name": "fixture",
+   "version": "1",
+   "license": "n/a",
+   "source": "workers/common/tools/build_fixtures.py"
+  }
+ ],
+ "metrics": [
+  {
+   "key": "speech.language",
+   "value": "en",
+   "unit": "category",
+   "confidence": 0.98,
+   "window": null,
+   "method": "fixture",
+   "quality": {
+    "usableRatio": null,
+    "notes": []
+   },
+   "detail": {
+    "probability": 0.98
+   }
+  },
+  {
+   "key": "speech.speech_ratio",
+   "value": 0.19652812500000003,
+   "unit": "ratio",
+   "confidence": 0.9,
+   "window": null,
+   "method": "fixture",
+   "quality": {
+    "usableRatio": null,
+    "notes": []
+   },
+   "detail": {}
+  },
+  {
+   "key": "speech.word_count",
+   "value": 13.0,
+   "unit": "count",
+   "confidence": 0.9,
+   "window": null,
+   "method": "fixture",
+   "quality": {
+    "usableRatio": null,
+    "notes": []
+   },
+   "detail": {}
+  },
+  {
+   "key": "speech.speech_rate",
+   "value": 198.4448790726518,
+   "unit": "words_per_min",
+   "confidence": 0.8,
+   "window": null,
+   "method": "fixture",
+   "quality": {
+    "usableRatio": null,
+    "notes": []
+   },
+   "detail": {}
+  }
+ ],
+ "segments": [
+  {
+   "kind": "speech.utterance",
+   "t0": 15.0,
+   "t1": 18.9305625,
+   "label": "The quick brown fox jumps over the lazy dog near the river bank",
+   "confidence": 0.95,
+   "data": {
+    "language": "en",
+    "words": 13
+   }
+  },
+  {
+   "kind": "speech.word",
+   "t0": 15.0,
+   "t1": 15.302350961538462,
+   "label": "The",
+   "confidence": 0.95,
+   "data": {
+    "probability": 0.95
+   }
+  },
+  {
+   "kind": "speech.word",
+   "t0": 15.302350961538462,
+   "t1": 15.604701923076924,
+   "label": "quick",
+   "confidence": 0.95,
+   "data": {
+    "probability": 0.95
+   }
+  },
+  {
+   "kind": "speech.word",
+   "t0": 15.604701923076924,
+   "t1": 15.907052884615386,
+   "label": "brown",
+   "confidence": 0.95,
+   "data": {
+    "probability": 0.95
+   }
+  },
+  {
+   "kind": "speech.word",
+   "t0": 15.907052884615386,
+   "t1": 16.209403846153847,
+   "label": "fox",
+   "confidence": 0.95,
+   "data": {
+    "probability": 0.95
+   }
+  },
+  {
+   "kind": "speech.word",
+   "t0": 16.209403846153847,
+   "t1": 16.51175480769231,
+   "label": "jumps",
+   "confidence": 0.95,
+   "data": {
+    "probability": 0.95
+   }
+  },
+  {
+   "kind": "speech.word",
+   "t0": 16.51175480769231,
+   "t1": 16.81410576923077,
+   "label": "over",
+   "confidence": 0.95,
+   "data": {
+    "probability": 0.95
+   }
+  },
+  {
+   "kind": "speech.word",
+   "t0": 16.81410576923077,
+   "t1": 17.11645673076923,
+   "label": "the",
+   "confidence": 0.95,
+   "data": {
+    "probability": 0.95
+   }
+  },
+  {
+   "kind": "speech.word",
+   "t0": 17.11645673076923,
+   "t1": 17.41880769230769,
+   "label": "lazy",
+   "confidence": 0.95,
+   "data": {
+    "probability": 0.95
+   }
+  },
+  {
+   "kind": "speech.word",
+   "t0": 17.41880769230769,
+   "t1": 17.721158653846153,
+   "label": "dog",
+   "confidence": 0.95,
+   "data": {
+    "probability": 0.95
+   }
+  },
+  {
+   "kind": "speech.word",
+   "t0": 17.721158653846153,
+   "t1": 18.023509615384615,
+   "label": "near",
+   "confidence": 0.95,
+   "data": {
+    "probability": 0.95
+   }
+  },
+  {
+   "kind": "speech.word",
+   "t0": 18.023509615384615,
+   "t1": 18.325860576923077,
+   "label": "the",
+   "confidence": 0.95,
+   "data": {
+    "probability": 0.95
+   }
+  },
+  {
+   "kind": "speech.word",
+   "t0": 18.325860576923077,
+   "t1": 18.62821153846154,
+   "label": "river",
+   "confidence": 0.95,
+   "data": {
+    "probability": 0.95
+   }
+  },
+  {
+   "kind": "speech.word",
+   "t0": 18.62821153846154,
+   "t1": 18.9305625,
+   "label": "bank",
+   "confidence": 0.95,
+   "data": {
+    "probability": 0.95
+   }
+  }
+ ],
+ "artifacts": []
+}

@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "stage": "lipsync",
+ "status": "ok",
+ "reason": null,
+ "message": null,
+ "startedAt": "2026-12-16T00:00:00.000Z",
+ "finishedAt": "2026-12-16T00:00:05.000Z",
+ "models": [],
+ "metrics": [
+  {
+   "key": "lipsync.av_offset",
+   "value": 0.0,
+   "unit": "ms",
+   "confidence": 0.8,
+   "window": null,
+   "method": "xcorr",
+   "quality": {
+    "usableRatio": null,
+    "notes": []
+   },
+   "detail": {}
+  },
+  {
+   "key": "lipsync.sync_confidence",
+   "value": 0.8,
+   "unit": "score",
+   "confidence": 0.8,
+   "window": null,
+   "method": "xcorr",
+   "quality": {
+    "usableRatio": null,
+    "notes": []
+   },
+   "detail": {}
+  },
+  {
+   "key": "lipsync.subject_speaking_ratio",
+   "value": 0.97,
+   "unit": "ratio",
+   "confidence": 0.7,
+   "window": null,
+   "method": "mouth-activity",
+   "quality": {
+    "usableRatio": null,
+    "notes": []
+   },
+   "detail": {}
+  },
+  {
+   "key": "lipsync.vsr_state",
+   "value": "model_unavailable",
+   "unit": "category",
+   "confidence": null,
+   "window": null,
+   "method": "vsr",
+   "quality": {
+    "usableRatio": null,
+    "notes": [
+     "読唇のモデルが入手できないため、実行していません。"
+    ]
+   },
+   "detail": {
+    "werVsAsr": null
+   }
+  }
+ ],
+ "segments": [
+  {
+   "kind": "lipsync.speaking",
+   "t0": 15.0,
+   "t1": 18.9305625,
+   "label": "speaking",
+   "confidence": 0.8,
+   "data": {
+    "mouthActivity": 0.4
+   }
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "timeseries",
+   "name": "lipsync.mouth_audio",
+   "path": "mouth_audio.json",
+   "mediaType": "application/json",
+   "description": "口の開きと音声の大きさ"
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "schemaVersion": 1,
+ "stage": "vitals",
+ "status": "ok",
+ "reason": null,
+ "message": null,
+ "startedAt": "2026-12-16T00:00:00.000Z",
+ "finishedAt": "2026-12-16T00:00:05.000Z",
+ "models": [],
+ "metrics": [
+  {
+   "key": "vitals.heart_rate",
+   "value": 72.0,
+   "unit": "bpm",
+   "confidence": 0.9,
+   "window": {
+    "t0": 0.0,
+    "t1": 19.0
+   },
+   "method": "pos+welch",
+   "quality": {
+    "usableRatio": 0.95,
+    "notes": []
+   },
+   "detail": {
+    "snrDb": 12.0,
+    "windowsUsed": 3
+   }
+  },
+  {
+   "key": "vitals.hrv_rmssd",
+   "value": null,
+   "unit": "ms",
+   "confidence": null,
+   "window": {
+    "t0": 0.0,
+    "t1": 19.0
+   },
+   "method": "peaks",
+   "quality": {
+    "usableRatio": null,
+    "notes": [
+     "計測できる区間が 60 秒に満たないため、算出していません。"
+    ]
+   },
+   "detail": {
+    "experimental": true
+   }
+  },
+  {
+   "key": "vitals.resp_rate",
+   "value": 15.0,
+   "unit": "breaths_per_min",
+   "confidence": 0.7,
+   "window": {
+    "t0": 0.0,
+    "t1": 19.0
+   },
+   "method": "shoulders",
+   "quality": {
+    "usableRatio": 0.95,
+    "notes": []
+   },
+   "detail": {
+    "sources": [
+     "shoulders"
+    ]
+   }
+  },
+  {
+   "key": "vitals.blink_rate",
+   "value": 15.789473684210526,
+   "unit": "per_min",
+   "confidence": 0.9,
+   "window": {
+    "t0": 0.0,
+    "t1": 19.0
+   },
+   "method": "blendshape",
+   "quality": {
+    "usableRatio": null,
+    "notes": []
+   },
+   "detail": {
+    "count": 5
+   }
+  },
+  {
+   "key": "vitals.perclos",
+   "value": 0.03,
+   "unit": "ratio",
+   "confidence": 0.9,
+   "window": {
+    "t0": 0.0,
+    "t1": 19.0
+   },
+   "method": "blendshape",
+   "quality": {
+    "usableRatio": null,
+    "notes": []
+   },
+   "detail": {}
+  }
+ ],
+ "segments": [],
+ "artifacts": [
+  {
+   "kind": "timeseries",
+   "name": "vitals.pulse_wave",
+   "path": "pulse_wave.json",
+   "mediaType": "application/json",
+   "description": "脈波"
+  },
+  {
+   "kind": "timeseries",
+   "name": "vitals.heart_rate",
+   "path": "heart_rate.json",
+   "mediaType": "application/json",
+   "description": "心拍の推移"
+  },
+  {
+   "kind": "timeseries",
+   "name": "vitals.resp_wave",
+   "path": "resp_wave.json",
+   "mediaType": "application/json",
+   "description": "呼吸の波形"
+  },
+  {
+   "kind": "image",
+   "name": "vitals.roi_overlay",
+   "path": "debug/roi.jpg",
+   "mediaType": "image/jpeg",
+   "description": "使った領域"
+  }
+ ]
+}

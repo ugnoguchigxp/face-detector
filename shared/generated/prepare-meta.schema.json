@@ -1,0 +1,65 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"version": {
+			"type": "number",
+			"const": 1
+		},
+		"durationSec": {
+			"type": "number"
+		},
+		"frameCount": {
+			"type": "integer",
+			"minimum": -9007199254740991,
+			"maximum": 9007199254740991
+		},
+		"fps": {
+			"type": "number"
+		},
+		"width": {
+			"type": "integer",
+			"minimum": -9007199254740991,
+			"maximum": 9007199254740991
+		},
+		"height": {
+			"type": "integer",
+			"minimum": -9007199254740991,
+			"maximum": 9007199254740991
+		},
+		"hasAudio": {
+			"type": "boolean"
+		},
+		"videoCodec": {
+			"type": "string"
+		},
+		"bitrateKbps": {
+			"type": [
+				"number",
+				"null"
+			]
+		},
+		"subjectPresentRatio": {
+			"type": "number"
+		},
+		"faceCountMax": {
+			"type": "integer",
+			"minimum": -9007199254740991,
+			"maximum": 9007199254740991
+		}
+	},
+	"required": [
+		"version",
+		"durationSec",
+		"frameCount",
+		"fps",
+		"width",
+		"height",
+		"hasAudio",
+		"videoCodec",
+		"bitrateKbps",
+		"subjectPresentRatio",
+		"faceCountMax"
+	],
+	"additionalProperties": false
+}

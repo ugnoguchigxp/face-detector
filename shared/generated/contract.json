@@ -1,0 +1,384 @@
+{
+	"policyVersion": "2026-12-v2",
+	"scopes": [
+		"vitals",
+		"appearance",
+		"ethnicity",
+		"expression",
+		"speech",
+		"faceparts",
+		"external_api"
+	],
+	"stages": [
+		"prepare",
+		"speech",
+		"vitals",
+		"appearance",
+		"ethnicity",
+		"expression",
+		"voice",
+		"lipsync",
+		"faceparts",
+		"report"
+	],
+	"stageDefinitions": {
+		"prepare": {
+			"requires": [],
+			"dependsOn": [],
+			"optional": [],
+			"timeoutSec": 1800,
+			"label": "前処理（顔の追跡・音声の分離）"
+		},
+		"speech": {
+			"requires": [
+				"speech"
+			],
+			"dependsOn": [
+				"prepare"
+			],
+			"optional": [],
+			"timeoutSec": 1800,
+			"label": "音声認識"
+		},
+		"vitals": {
+			"requires": [
+				"vitals"
+			],
+			"dependsOn": [
+				"prepare"
+			],
+			"optional": [],
+			"timeoutSec": 900,
+			"label": "健康指標"
+		},
+		"appearance": {
+			"requires": [
+				"appearance"
+			],
+			"dependsOn": [
+				"prepare"
+			],
+			"optional": [],
+			"timeoutSec": 600,
+			"label": "外見"
+		},
+		"ethnicity": {
+			"requires": [
+				"appearance",
+				"ethnicity"
+			],
+			"dependsOn": [
+				"prepare"
+			],
+			"optional": [],
+			"timeoutSec": 600,
+			"label": "人種の推定"
+		},
+		"expression": {
+			"requires": [
+				"expression"
+			],
+			"dependsOn": [
+				"prepare"
+			],
+			"optional": [],
+			"timeoutSec": 900,
+			"label": "表情"
+		},
+		"voice": {
+			"requires": [
+				"speech",
+				"expression"
+			],
+			"dependsOn": [
+				"prepare"
+			],
+			"optional": [
+				"speech"
+			],
+			"timeoutSec": 900,
+			"label": "声の調子"
+		},
+		"lipsync": {
+			"requires": [
+				"speech"
+			],
+			"dependsOn": [
+				"prepare"
+			],
+			"optional": [
+				"speech"
+			],
+			"timeoutSec": 1800,
+			"label": "口の動きと読唇"
+		},
+		"faceparts": {
+			"requires": [
+				"faceparts"
+			],
+			"dependsOn": [
+				"prepare"
+			],
+			"optional": [
+				"appearance"
+			],
+			"timeoutSec": 900,
+			"label": "顔パーツの詳細分析"
+		},
+		"report": {
+			"requires": [],
+			"dependsOn": [
+				"prepare"
+			],
+			"optional": [
+				"speech",
+				"vitals",
+				"appearance",
+				"expression",
+				"voice",
+				"lipsync"
+			],
+			"timeoutSec": 1800,
+			"label": "所見レポート"
+		}
+	},
+	"reasonCodes": [
+		"scope_missing",
+		"dependency_failed",
+		"no_face",
+		"subject_ambiguous",
+		"no_audio",
+		"no_speech",
+		"too_short",
+		"low_quality",
+		"unsupported_language",
+		"model_unavailable",
+		"crashed",
+		"timeout",
+		"invalid_result",
+		"canceled"
+	],
+	"metricKeys": [
+		"vitals.heart_rate",
+		"vitals.hrv_rmssd",
+		"vitals.resp_rate",
+		"vitals.blink_rate",
+		"vitals.perclos",
+		"appearance.eye_color",
+		"appearance.hair_color",
+		"appearance.skin_tone",
+		"appearance.dark_circle",
+		"appearance.complexion_redness",
+		"ethnicity.estimate",
+		"expression.dominant",
+		"expression.valence",
+		"expression.arousal",
+		"speech.language",
+		"speech.speech_ratio",
+		"speech.word_count",
+		"speech.speech_rate",
+		"voice.pitch_mean",
+		"voice.pause_ratio",
+		"voice.emotion_dominant",
+		"lipsync.av_offset",
+		"lipsync.sync_confidence",
+		"lipsync.subject_speaking_ratio",
+		"lipsync.vsr_state",
+		"faceparts.face_shape",
+		"faceparts.frames_used",
+		"report.finding_count"
+	],
+	"units": [
+		"bpm",
+		"ms",
+		"breaths_per_min",
+		"per_min",
+		"ratio",
+		"category",
+		"monk_scale",
+		"delta_l",
+		"lab_a",
+		"score",
+		"count",
+		"words_per_min",
+		"chars_per_min",
+		"hz"
+	],
+	"metricUnits": {
+		"vitals.heart_rate": [
+			"bpm"
+		],
+		"vitals.hrv_rmssd": [
+			"ms"
+		],
+		"vitals.resp_rate": [
+			"breaths_per_min"
+		],
+		"vitals.blink_rate": [
+			"per_min"
+		],
+		"vitals.perclos": [
+			"ratio"
+		],
+		"appearance.eye_color": [
+			"category"
+		],
+		"appearance.hair_color": [
+			"category"
+		],
+		"appearance.skin_tone": [
+			"monk_scale"
+		],
+		"appearance.dark_circle": [
+			"delta_l"
+		],
+		"appearance.complexion_redness": [
+			"lab_a"
+		],
+		"ethnicity.estimate": [
+			"category"
+		],
+		"expression.dominant": [
+			"category"
+		],
+		"expression.valence": [
+			"score"
+		],
+		"expression.arousal": [
+			"score"
+		],
+		"speech.language": [
+			"category"
+		],
+		"speech.speech_ratio": [
+			"ratio"
+		],
+		"speech.word_count": [
+			"count"
+		],
+		"speech.speech_rate": [
+			"words_per_min",
+			"chars_per_min"
+		],
+		"voice.pitch_mean": [
+			"hz"
+		],
+		"voice.pause_ratio": [
+			"ratio"
+		],
+		"voice.emotion_dominant": [
+			"category"
+		],
+		"lipsync.av_offset": [
+			"ms"
+		],
+		"lipsync.sync_confidence": [
+			"score"
+		],
+		"lipsync.subject_speaking_ratio": [
+			"ratio"
+		],
+		"lipsync.vsr_state": [
+			"category"
+		],
+		"faceparts.face_shape": [
+			"category"
+		],
+		"faceparts.frames_used": [
+			"count"
+		],
+		"report.finding_count": [
+			"count"
+		]
+	},
+	"segmentKinds": [
+		"prepare.unusable",
+		"speech.utterance",
+		"speech.word",
+		"expression.episode",
+		"voice.emotion",
+		"lipsync.speaking",
+		"lipsync.utterance"
+	],
+	"artifactKinds": [
+		"timeseries",
+		"image",
+		"report",
+		"json",
+		"text"
+	],
+	"artifactNames": [
+		"prepare.quality",
+		"prepare.track_overlay",
+		"vitals.pulse_wave",
+		"vitals.heart_rate",
+		"vitals.resp_wave",
+		"vitals.roi_overlay",
+		"appearance.roi_overlay",
+		"appearance.swatches",
+		"expression.au",
+		"expression.valence_arousal",
+		"voice.pitch",
+		"lipsync.mouth_audio",
+		"faceparts.spec",
+		"faceparts.brief",
+		"faceparts.overlay",
+		"faceparts.reference_front",
+		"faceparts.reference_side",
+		"report.report"
+	],
+	"artifactKindByName": {
+		"prepare.quality": "json",
+		"prepare.track_overlay": "image",
+		"vitals.pulse_wave": "timeseries",
+		"vitals.heart_rate": "timeseries",
+		"vitals.resp_wave": "timeseries",
+		"vitals.roi_overlay": "image",
+		"appearance.roi_overlay": "image",
+		"appearance.swatches": "image",
+		"expression.au": "timeseries",
+		"expression.valence_arousal": "timeseries",
+		"voice.pitch": "timeseries",
+		"lipsync.mouth_audio": "timeseries",
+		"faceparts.spec": "json",
+		"faceparts.brief": "text",
+		"faceparts.overlay": "image",
+		"faceparts.reference_front": "image",
+		"faceparts.reference_side": "image",
+		"report.report": "report"
+	},
+	"keypointNames": [
+		"pupil_l",
+		"pupil_r",
+		"eye_inner_l",
+		"eye_inner_r",
+		"eye_outer_l",
+		"eye_outer_r",
+		"eye_top_l",
+		"eye_top_r",
+		"eye_bottom_l",
+		"eye_bottom_r",
+		"brow_inner_l",
+		"brow_inner_r",
+		"brow_peak_l",
+		"brow_peak_r",
+		"brow_outer_l",
+		"brow_outer_r",
+		"nasion",
+		"nose_tip",
+		"subnasale",
+		"alar_l",
+		"alar_r",
+		"mouth_corner_l",
+		"mouth_corner_r",
+		"lip_top",
+		"stomion",
+		"lip_bottom",
+		"chin_tip",
+		"jaw_angle_l",
+		"jaw_angle_r",
+		"cheek_l",
+		"cheek_r",
+		"forehead_top"
+	]
+}
